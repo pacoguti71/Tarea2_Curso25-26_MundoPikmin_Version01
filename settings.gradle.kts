@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Tarea2_Curso25-26_MundoPikmin"
+rootProject.name = "Tarea2_Curso25-26_MundoPikmin_Version01"
 include(":app")
