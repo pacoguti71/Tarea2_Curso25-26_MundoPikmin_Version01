@@ -1,6 +1,7 @@
 package dam.pmdm.tarea2_gutierrezruiz_francisco
 
 import android.content.Intent
+import android.content.pm.PackageInfo
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -143,13 +144,17 @@ class MainActivity : AppCompatActivity() {
      */
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         // Usamos una estructura 'when' para comprobar qué item se ha pulsado
+        // Obtiene el nombre del paquete de la aplicación
+        val packageInfo: PackageInfo = packageManager.getPackageInfo(packageName, 0)
+        // Obtiene la versión
+        val versionName = packageInfo.versionName
         return when (item.itemId) {
             // Si se ha pulsado el item de Acerca de...
             R.id.action_acercade -> {
                 AlertDialog.Builder(this)
                     .setIcon(R.drawable.icono)
                     .setTitle(getString(R.string.acerca_de))
-                    .setMessage(getString(R.string.desarrollado_por))
+                    .setMessage(getString(R.string.desarrollado_por)+ " \n" + getString(R.string.version, versionName))
                     .setPositiveButton(getString(R.string.ok)) { dialog, _ ->
                         dialog.dismiss()
                     }

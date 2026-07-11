@@ -11,7 +11,7 @@ import dam.pmdm.tarea2_gutierrezruiz_francisco.databinding.ItemCardviewLayoutBin
 class PikminAdapter(
     // Lista de objetos Pikmin que se mostrarán en el RecyclerView
     private val elementos: List<Pikmin>,
-    // Lambda que se ejecutará cuando se haga clic en un elemento de la lista
+    // Lambda que se ejecutará cuando se haga clic en un elemento de la lista y enviará el objeto Pikmin correspondiente
     private val onItemClick: (Pikmin) -> Unit
 ) : RecyclerView.Adapter<PikminViewHolder>() {
 
